@@ -7,7 +7,9 @@
     "hmr": "NODE_ENV=development node hmr.ts",
     "start": "NODE_ENV=production node --import remix/node-tsx server.ts",
     "test": "NODE_ENV=test remix test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "engines": {
     "node": ">=24.3.0",
@@ -19,6 +21,7 @@
   },
   "devDependencies": {
     "@types/node": "latest",
+    "prettier": "^3.10.2",
     "typescript": "latest"
   }
 }
