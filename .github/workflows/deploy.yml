@@ -13,7 +13,7 @@ jobs:
         with:
           node-version: "24"
       - run: npm install
-      - run: npx reylo migrate dev
+      - run: npx reylo migrate deploy
       - run: npm run typecheck
       - run: npm test
 
@@ -35,7 +35,7 @@ jobs:
             PREV=$(git rev-parse HEAD)
             git pull origin main
             npm install
-            npx reylo migrate dev
+            npx reylo migrate deploy
             systemctl restart untitled
             sleep 2
             if ! curl -fsS http://127.0.0.1:44100 > /dev/null; then
