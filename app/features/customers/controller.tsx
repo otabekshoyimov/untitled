@@ -23,6 +23,8 @@ interface CustomerOrderRow {
   id: string;
   phone: string;
   location: string;
+  lat: number | null;
+  lng: number | null;
   total_uzs: number;
   status: string;
   created_at: string;
@@ -423,11 +425,7 @@ function renderCustomerDetailPage(
                 <div
                   key={order.id}
                   mix={[
-                    u.hstack({
-                      justify: "between",
-                      align: "center",
-                      gap: 3,
-                    }),
+                    u.vstack({ gap: 2 }),
                     u.is("full"),
                     u.p(3.5, 4),
                     u.rounded("20px"),
@@ -435,32 +433,64 @@ function renderCustomerDetailPage(
                     u.boxSizing("border-box"),
                   ]}
                 >
-                  <div mix={[u.vstack({ gap: 0.5 }), u.minIs(0)]}>
+                  <div
+                    mix={[
+                      u.hstack({
+                        justify: "between",
+                        align: "center",
+                        gap: 3,
+                      }),
+                      u.is("full"),
+                    ]}
+                  >
+                    <div mix={[u.vstack({ gap: 0.5 }), u.minIs(0)]}>
+                      <span
+                        mix={[
+                          u.fontSize("15px"),
+                          u.weight("medium"),
+                          u.fg("#141416"),
+                        ]}
+                      >
+                        {formatOrderTime(order.created_at)}
+                      </span>
+                      {order.location ? (
+                        <span mix={[u.fontSize("13px"), u.fg("#6e6e73")]}>
+                          {order.location}
+                        </span>
+                      ) : null}
+                    </div>
                     <span
                       mix={[
                         u.fontSize("15px"),
-                        u.weight("medium"),
+                        u.weight("semibold"),
                         u.fg("#141416"),
+                        u.whiteSpace("nowrap"),
                       ]}
                     >
-                      {formatOrderTime(order.created_at)}
+                      {formatPriceUzs(order.total_uzs)}
                     </span>
-                    {order.location ? (
-                      <span mix={[u.fontSize("13px"), u.fg("#6e6e73")]}>
-                        {order.location}
-                      </span>
-                    ) : null}
                   </div>
-                  <span
-                    mix={[
-                      u.fontSize("15px"),
-                      u.weight("semibold"),
-                      u.fg("#141416"),
-                      u.whiteSpace("nowrap"),
-                    ]}
-                  >
-                    {formatPriceUzs(order.total_uzs)}
-                  </span>
+
+                  {order.lat !== null && order.lng !== null ? (
+                    <a
+                      href={`https://yandex.uz/maps/?pt=${order.lng},${order.lat}&z=16&l=map`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      mix={[
+                        u.hstack({ gap: 1, align: "center" }),
+                        u.is("fit"),
+                        u.p(1.5, 3),
+                        u.rounded("full"),
+                        u.bg("#ffffff"),
+                        u.fg("#007aff"),
+                        u.fontSize("13px"),
+                        u.weight("semibold"),
+                        u.textDecoration("none"),
+                      ]}
+                    >
+                      Yandex Maps’da ochish ↗
+                    </a>
+                  ) : null}
                 </div>
               ))}
             </section>

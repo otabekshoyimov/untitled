@@ -70,6 +70,8 @@ create table orders (
   customer_id text not null references customers(id) on delete cascade,
   phone text not null,
   location text not null default '',
+  lat real,
+  lng real,
   total_uzs integer not null check (total_uzs >= 0),
   status text not null default 'new' check (status in ('new', 'confirmed', 'delivered', 'cancelled')),
   created_at text not null default current_timestamp

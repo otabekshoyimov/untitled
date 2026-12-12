@@ -15,6 +15,13 @@ export const routes = route({
     settings: get("/sozlamalar"),
     updateSettings: post("/sozlamalar"),
     show: get("/s/:slug"),
+    catalog: get("/s/:slug/mahsulotlar"),
+    product: get("/s/:slug/m/:productId"),
+    order: post("/s/:slug/m/:productId/buyurtma"),
+    cart: get("/s/:slug/savat"),
+    cartMap: get("/s/:slug/savat/xarita"),
+    cartAdd: post("/s/:slug/savat/qoshish"),
+    cartCheckout: post("/s/:slug/savat/buyurtma"),
   },
   domains: {
     index: get("/domen"),

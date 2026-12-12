@@ -2,10 +2,37 @@ import * as u from "@sdxc/u";
 import { redirect } from "remix/response/redirect";
 import { createController } from "remix/router";
 
+import { db } from "../../db.ts";
 import { routes } from "../../routes.ts";
 import { Document } from "../../shared/document.tsx";
+import findStoreByOwnerSql from "../stores/find-by-owner.sql";
+import listOrdersByStoreSql from "./list-by-store.sql";
 
-function renderOrdersPage() {
+interface OrderRow {
+  id: string;
+  customer_id: string;
+  phone: string;
+  location: string;
+  lat: number | null;
+  lng: number | null;
+  total_uzs: number;
+  status: string;
+  created_at: string;
+}
+
+function formatPriceUzs(price: number): string {
+  return `${price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")} so‘m`;
+}
+
+function formatOrderTime(raw: string): string {
+  const normalized = raw.includes("T") ? raw : `${raw.replace(" ", "T")}Z`;
+  const date = new Date(normalized);
+  if (Number.isNaN(date.getTime())) return raw;
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${date.getFullYear()} · ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+function renderOrdersPage(orders: OrderRow[]) {
   return (
     <Document title="Buyurtmalar — untitled">
       <main
@@ -21,7 +48,7 @@ function renderOrdersPage() {
         <div
           mix={[
             u.relative(),
-            u.vstack({ justify: "between", align: "center" }),
+            u.vstack({ gap: 6, align: "center" }),
             u.is("full"),
             u.maxIs("440px"),
             u.minBs("100dvh"),
@@ -144,6 +171,92 @@ function renderOrdersPage() {
 
             <div aria-hidden="true" />
           </header>
+
+          {orders.length > 0 ? (
+            <section
+              aria-label="Buyurtmalar ro‘yxati"
+              mix={[u.vstack({ gap: 2.5 }), u.is("full")]}
+            >
+              {orders.map((order) => (
+                <div
+                  key={order.id}
+                  mix={[
+                    u.vstack({ gap: 2.5 }),
+                    u.is("full"),
+                    u.p(3.5, 4),
+                    u.rounded("20px"),
+                    u.bg("#f2f2f7"),
+                    u.boxSizing("border-box"),
+                  ]}
+                >
+                  <a
+                    href={routes.customers.show.href({ id: order.customer_id })}
+                    mix={[
+                      u.hstack({
+                        justify: "between",
+                        align: "center",
+                        gap: 3,
+                      }),
+                      u.is("full"),
+                      u.textDecoration("none"),
+                      u.fg("#141416"),
+                    ]}
+                  >
+                    <div mix={[u.vstack({ gap: 0.5 }), u.minIs(0)]}>
+                      <span
+                        mix={[
+                          u.fontSize("16px"),
+                          u.weight("medium"),
+                          u.fg("#141416"),
+                        ]}
+                      >
+                        {order.phone}
+                      </span>
+                      {order.location ? (
+                        <span mix={[u.fontSize("13px"), u.fg("#6e6e73")]}>
+                          {order.location}
+                        </span>
+                      ) : null}
+                      <span mix={[u.fontSize("12px"), u.fg("#8e8e93")]}>
+                        {formatOrderTime(order.created_at)}
+                      </span>
+                    </div>
+                    <span
+                      mix={[
+                        u.fontSize("15px"),
+                        u.weight("semibold"),
+                        u.fg("#141416"),
+                        u.whiteSpace("nowrap"),
+                      ]}
+                    >
+                      {formatPriceUzs(order.total_uzs)}
+                    </span>
+                  </a>
+
+                  {order.lat !== null && order.lng !== null ? (
+                    <a
+                      href={`https://yandex.uz/maps/?pt=${order.lng},${order.lat}&z=16&l=map`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      mix={[
+                        u.hstack({ gap: 1, align: "center" }),
+                        u.is("fit"),
+                        u.p(1.5, 3),
+                        u.rounded("full"),
+                        u.bg("#ffffff"),
+                        u.fg("#007aff"),
+                        u.fontSize("13px"),
+                        u.weight("semibold"),
+                        u.textDecoration("none"),
+                      ]}
+                    >
+                      Yandex Maps’da ochish ↗
+                    </a>
+                  ) : null}
+                </div>
+              ))}
+            </section>
+          ) : null}
         </div>
       </main>
     </Document>
@@ -157,7 +270,13 @@ export const ordersController = createController(routes.orders, {
       if (typeof userId !== "string") {
         return redirect(routes.auth.home.href(), 303);
       }
-      return context.render(renderOrdersPage());
+
+      const store = findStoreByOwnerSql.runSync(db, { ownerId: userId });
+      const orders = store
+        ? listOrdersByStoreSql.runSync(db, { storeId: store.id })
+        : [];
+
+      return context.render(renderOrdersPage(orders));
     },
   },
 });
