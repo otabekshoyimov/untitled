@@ -64,8 +64,63 @@ describe("app routes", () => {
       );
       assert.equal(homeRes.status, 200);
       const homeHtml = await homeRes.text();
-      assert.ok(homeHtml.includes(fullPhone));
-      assert.match(homeHtml, /DpadIsland/);
+      assert.match(homeHtml, /Buyurtmalar/);
+      assert.match(homeHtml, /Mahsulotlar/);
+      assert.match(homeHtml, /Mijozlar/);
+      assert.ok(homeHtml.includes(routes.stores.settings.href()));
+
+      const settingsSlug = `my-shop-${Date.now()}`;
+      const saveSettingsRes = await router.fetch(
+        new URL(routes.stores.updateSettings.href(), "http://localhost"),
+        {
+          method: "POST",
+          headers: {
+            Cookie: cookie,
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+          body: new URLSearchParams({
+            name: "Anor Market",
+            slug: settingsSlug,
+            tagline: "Toshkent",
+            telegramUsername: "@anor",
+            status: "active",
+          }),
+        },
+      );
+      assert.equal(saveSettingsRes.status, 303);
+
+      const updatedHomeRes = await router.fetch(
+        new URL(routes.auth.home.href(), "http://localhost"),
+        { headers: { Cookie: cookie } },
+      );
+      assert.match(await updatedHomeRes.text(), /Anor Market/);
+
+      // Domain search & purchase flow
+      const domainSearchRes = await router.fetch(
+        new URL(
+          `${routes.domains.index.href()}?q=${settingsSlug}`,
+          "http://localhost",
+        ),
+        { headers: { Cookie: cookie } },
+      );
+      assert.equal(domainSearchRes.status, 200);
+      assert.match(
+        await domainSearchRes.text(),
+        new RegExp(`${settingsSlug}\\.uz`),
+      );
+
+      const domainBuyRes = await router.fetch(
+        new URL(routes.domains.purchase.href(), "http://localhost"),
+        {
+          method: "POST",
+          headers: {
+            Cookie: cookie,
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+          body: new URLSearchParams({ domain: `${settingsSlug}.uz` }),
+        },
+      );
+      assert.equal(domainBuyRes.status, 303);
 
       const loginRes = await router.fetch(
         new URL(routes.auth.login.href(), "http://localhost"),

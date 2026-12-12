@@ -18,7 +18,7 @@ function formatUzLocalPhone(raw: string): string {
 
 function fieldInputStyle(hasError: boolean) {
   return [
-    u.p(2.5, 3.5),
+    u.p(3, 3.5),
     u.rounded("14px"),
     u.border({
       width: 1,
@@ -26,7 +26,7 @@ function fieldInputStyle(hasError: boolean) {
     }),
     u.bg("#ffffff"),
     u.fg("#141416"),
-    u.fontSize("15px"),
+    u.fontSize("16px"),
     u.raw({ fontFamily: "inherit", outline: "none" }),
     u.focusVisible(u.border(hasError ? "#dc2626" : "#007aff")),
   ];
@@ -138,8 +138,8 @@ export const AuthForm = clientEntry(
             >
               <span
                 mix={[
-                  u.p(2.5, 3),
-                  u.fontSize("15px"),
+                  u.p(3, 3),
+                  u.fontSize("16px"),
                   u.weight("medium"),
                   u.fg("#525257"),
                   u.tabularNums(),
@@ -165,11 +165,11 @@ export const AuthForm = clientEntry(
                 mix={[
                   u.grow(1),
                   u.minIs(0),
-                  u.p(2.5, 3),
+                  u.p(3, 3),
                   u.border("none"),
                   u.bg("transparent"),
                   u.fg("#141416"),
-                  u.fontSize("15px"),
+                  u.fontSize("16px"),
                   u.tabularNums(),
                   u.raw({ fontFamily: "inherit", outline: "none" }),
                   on("input", (event) => {

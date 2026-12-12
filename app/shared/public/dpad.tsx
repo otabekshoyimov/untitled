@@ -63,11 +63,17 @@ export const DpadIsland = clientEntry(
           mix={[
             u.grid(),
             u.gridTemplate({
-              columns: "auto auto auto",
+              columns: "minmax(0, 1fr) auto minmax(0, 1fr)",
               rows: "auto auto auto",
             }),
             u.place({ items: "center" }),
-            u.gap("16px", "22px"),
+            u.is("full"),
+            u.maxIs("340px"),
+            u.media("(min-width: 480px)", [
+              u.maxIs("420px"),
+              u.gap("16px", "22px"),
+            ]),
+            u.gap("12px", "10px"),
           ]}
         >
           <div mix={[u.gridColumn(2), u.gridRow(1)]}>
@@ -97,7 +103,8 @@ export const DpadIsland = clientEntry(
               href={handle.props.homeHref}
               aria-label="untitled bosh sahifa"
               mix={[
-                u.p(2),
+                u.p(1),
+                u.media("(min-width: 480px)", u.p(2)),
                 u.center(),
                 u.rounded("full"),
                 u.textDecoration("none"),
@@ -106,12 +113,15 @@ export const DpadIsland = clientEntry(
               ]}
             >
               <svg
-                width={54}
-                height={54}
+                width={46}
+                height={46}
                 viewBox="0 0 56 56"
                 fill="none"
                 aria-hidden="true"
-                mix={[u.block()]}
+                mix={[
+                  u.block(),
+                  u.media("(min-width: 480px)", [u.is("54px"), u.bs("54px")]),
+                ]}
               >
                 <circle cx="28" cy="28" r="26" fill="#cc0000" />
                 <path
@@ -177,11 +187,18 @@ function DirectionPill(
         mix={[
           u.relative(),
           u.center(),
-          u.minIs("134px"),
-          u.bs("58px"),
-          u.pi(7),
+          u.boxSizing("border-box"),
+          u.minIs("104px"),
+          u.bs("46px"),
+          u.pi(4),
           u.rounded("full"),
-          u.fontSize("17px"),
+          u.fontSize("14px"),
+          u.media("(min-width: 480px)", [
+            u.minIs("134px"),
+            u.bs("58px"),
+            u.pi(7),
+            u.fontSize("17px"),
+          ]),
           u.weight("medium"),
           u.tracking("-0.015em"),
           u.textDecoration("none"),

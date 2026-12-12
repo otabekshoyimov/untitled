@@ -7,7 +7,11 @@ import { createCookieSessionStorage } from "remix/session-storage/cookie";
 
 import { assets } from "./assets.ts";
 import { authController } from "./features/auth/controller.tsx";
+import { customersController } from "./features/customers/controller.tsx";
+import { domainsController } from "./features/domains/controller.tsx";
 import { infoController } from "./features/info/controller.tsx";
+import { ordersController } from "./features/orders/controller.tsx";
+import { productsController } from "./features/products/controller.tsx";
 import { storesController } from "./features/stores/controller.tsx";
 import { routes } from "./routes.ts";
 
@@ -43,4 +47,8 @@ router.map(routes.assets, async (context) => {
 });
 router.map(routes.auth, authController);
 router.map(routes.stores, storesController);
+router.map(routes.domains, domainsController);
+router.map(routes.orders, ordersController);
+router.map(routes.products, productsController);
+router.map(routes.customers, customersController);
 router.map(routes.info, infoController);

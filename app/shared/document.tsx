@@ -18,7 +18,10 @@ export function Document(handle: Handle<DocumentProps>) {
       <html lang="uz">
         <head>
           <meta charSet="utf-8" />
-          <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover"
+          />
           <meta name="color-scheme" content="light" />
           <title>{title}</title>
           {head}
@@ -37,6 +40,8 @@ export function Document(handle: Handle<DocumentProps>) {
               '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif',
             WebkitFontSmoothing: "antialiased",
             MozOsxFontSmoothing: "grayscale",
+            WebkitTapHighlightColor: "transparent",
+            overflowX: "clip",
           })}
         >
           {children}

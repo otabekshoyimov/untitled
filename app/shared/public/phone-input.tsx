@@ -35,8 +35,8 @@ export const PhoneInput = clientEntry(
       >
         <span
           mix={[
-            u.p(2.5, 3),
-            u.fontSize("15px"),
+            u.p(3, 3),
+            u.fontSize("16px"),
             u.weight("medium"),
             u.fg("#525257"),
             u.tabularNums(),
@@ -61,11 +61,11 @@ export const PhoneInput = clientEntry(
           mix={[
             u.grow(1),
             u.minIs(0),
-            u.p(2.5, 3),
+            u.p(3, 3),
             u.border("none"),
             u.bg("transparent"),
             u.fg("#141416"),
-            u.fontSize("15px"),
+            u.fontSize("16px"),
             u.tabularNums(),
             u.raw({ fontFamily: "inherit", outline: "none" }),
             on("input", (event) => {

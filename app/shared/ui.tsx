@@ -14,12 +14,12 @@ export interface ChatBubble {
 }
 
 export const inputStyle = [
-  u.p(2.5, 3.5),
+  u.p(3, 3.5),
   u.rounded("14px"),
   u.border({ width: 1, color: "rgba(0, 0, 0, 0.12)" }),
   u.bg("#ffffff"),
   u.fg("#141416"),
-  u.fontSize("15px"),
+  u.fontSize("16px"),
   u.raw({ fontFamily: "inherit", outline: "none" }),
   u.focusVisible(u.border("#007aff")),
 ];
@@ -101,7 +101,10 @@ export function SectionShell(
               u.is("full"),
               u.maxIs("520px"),
               u.minBs("100dvh"),
-              u.p(5, 5),
+              u.p(4, 4),
+              u.media("(min-width: 480px)", u.p(5, 5)),
+              u.safeAreaPadding("top", "16px"),
+              u.safeAreaPadding("bottom", "20px"),
               u.boxSizing("border-box"),
             ]}
           >
@@ -168,8 +171,11 @@ export function SectionShell(
             <nav
               aria-label="Bo‘limlar"
               mix={[
-                u.hstack({ gap: 1.5, align: "center", justify: "center" }),
-                u.pb(3.5),
+                u.hstack({ gap: 1.5, align: "center" }),
+                u.media("(min-width: 480px)", u.justify("center")),
+                u.overflowX("auto"),
+                u.noScrollbar(),
+                u.pb(3),
                 u.borderEdge("block-end", {
                   width: 1,
                   color: "rgba(0, 0, 0, 0.05)",
@@ -184,10 +190,12 @@ export function SectionShell(
                     href={tab.href}
                     aria-current={isCurrent ? "page" : undefined}
                     mix={[
-                      u.p(1.5, 3.5),
+                      u.p(2, 3.5),
                       u.rounded("full"),
                       u.fontSize("13px"),
                       u.weight("medium"),
+                      u.nowrap(),
+                      u.shrink(0),
                       u.textDecoration("none"),
                       u.if(isCurrent, [u.bg("#141416"), u.fg("#ffffff")]),
                       u.if(!isCurrent, [u.bg("#f2f2f7"), u.fg("#525257")]),

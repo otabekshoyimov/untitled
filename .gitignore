@@ -5,3 +5,4 @@ db/*.sqlite-shm
 db/.cache/
 tmp/
 .DS_Store
+public/uploads/

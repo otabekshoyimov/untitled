@@ -42,3 +42,38 @@ create table products (
 );
 
 create index idx_products_store_id on products(store_id);
+
+create table product_images (
+  id text primary key not null,
+  product_id text not null references products(id) on delete cascade,
+  url text not null,
+  position integer not null default 0,
+  created_at text not null default current_timestamp
+);
+
+create index idx_product_images_product_id on product_images(product_id);
+
+create table customers (
+  id text primary key not null,
+  store_id text not null references stores(id) on delete cascade,
+  phone text not null check (length(trim(phone)) > 0),
+  location text not null default '',
+  created_at text not null default current_timestamp,
+  unique(store_id, phone)
+);
+
+create index idx_customers_store_id on customers(store_id);
+
+create table orders (
+  id text primary key not null,
+  store_id text not null references stores(id) on delete cascade,
+  customer_id text not null references customers(id) on delete cascade,
+  phone text not null,
+  location text not null default '',
+  total_uzs integer not null check (total_uzs >= 0),
+  status text not null default 'new' check (status in ('new', 'confirmed', 'delivered', 'cancelled')),
+  created_at text not null default current_timestamp
+);
+
+create index idx_orders_store_id on orders(store_id);
+create index idx_orders_customer_id on orders(customer_id);
