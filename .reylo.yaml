@@ -1,0 +1,2 @@
+direct_url: sqlite:./db/app.sqlite
+dir: db

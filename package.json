@@ -3,25 +3,27 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "NODE_ENV=development node --watch --import remix/node-tsx server.ts",
+    "dev": "NODE_ENV=development node --watch --import ./db/register.js --import remix/node-tsx server.ts",
     "hmr": "NODE_ENV=development node hmr.ts",
-    "start": "NODE_ENV=production node --import remix/node-tsx server.ts",
-    "test": "NODE_ENV=test remix test",
-    "typecheck": "tsc --noEmit",
+    "start": "NODE_ENV=production node --import ./db/register.js --import remix/node-tsx server.ts",
+    "test": "NODE_ENV=test NODE_OPTIONS='--import ./db/register.js' remix test",
+    "typecheck": "tsc --noEmit --runExternalCode",
+    "db:new": "reylo migrate new",
+    "db:migrate": "reylo migrate dev",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
   "engines": {
-    "node": ">=24.3.0",
-    "bun": ">=1.4.3"
+    "node": "24.12.0"
   },
   "dependencies": {
     "@sdxc/u": "^2026.12.8",
-    "remix": "^3.4.0"
+    "remix": "^3.4.0",
+    "reylo": "^0.11.1"
   },
   "devDependencies": {
     "@types/node": "latest",
     "prettier": "^3.10.2",
-    "typescript": "latest"
+    "typescript": "7.1.1-rc"
   }
 }

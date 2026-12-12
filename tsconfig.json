@@ -15,5 +15,6 @@
     "jsxImportSource": "remix/component",
     "noEmit": true
   },
-  "exclude": ["dist"]
+  "contentMappers": [{ "package": "reylo" }],
+  "exclude": ["dist", "db/**"]
 }

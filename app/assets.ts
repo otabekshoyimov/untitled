@@ -28,6 +28,6 @@ export const assets = createAssetServer({
   scripts: { loaders: isHmr ? [componentHmr()] : undefined },
 });
 
-const entry = "app/actions/public/entry.ts";
+const entry = "app/shared/public/entry.ts";
 
 export const scriptEntry = await assets.getScriptEntry(entry);

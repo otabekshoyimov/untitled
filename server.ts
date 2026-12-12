@@ -1,6 +1,7 @@
 import { serve } from "remix/node-fetch-server";
 
 import { assets } from "./app/assets.ts";
+import { db, migrateDatabase } from "./app/db.ts";
 import { router } from "./app/router.ts";
 
 const port = process.env.PORT ? Number.parseInt(process.env.PORT, 10) : 44100;
@@ -8,6 +9,8 @@ const hmrProxyPort = process.env.HMR_PROXY_PORT
   ? Number.parseInt(process.env.HMR_PROXY_PORT, 10)
   : null;
 const isHmr = process.env.REMIX_NODE_HMR === "1";
+
+await migrateDatabase();
 
 const server = await serve({
   port,
@@ -51,6 +54,13 @@ async function shutdown() {
     await assets.close();
   } catch (error) {
     console.error("Failed to close asset server:", error);
+    process.exitCode = 1;
+  }
+
+  try {
+    await db.close();
+  } catch (error) {
+    console.error("Failed to close database:", error);
     process.exitCode = 1;
   }
 }

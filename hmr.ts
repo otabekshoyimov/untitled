@@ -36,6 +36,8 @@ try {
       },
       nodeArgs: [
         "--import",
+        "./db/register.js",
+        "--import",
         "remix/node-tsx",
         "--import",
         "remix/component-hmr/node",
