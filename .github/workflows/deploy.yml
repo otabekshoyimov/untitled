@@ -1,0 +1,48 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm install
+      - run: npx reylo migrate dev
+      - run: npm run typecheck
+      - run: npm test
+
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to UpCloud VPS (with health check & rollback)
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no "root@${VPS_HOST}" '
+            set -e
+            cd /opt/untitled
+            PREV=$(git rev-parse HEAD)
+            git pull origin main
+            npm install
+            npx reylo migrate dev
+            systemctl restart untitled
+            sleep 2
+            if ! curl -fsS http://127.0.0.1:44100 > /dev/null; then
+              echo "Health check failed — rolling back to $PREV"
+              git reset --hard "$PREV"
+              npm install
+              systemctl restart untitled
+              exit 1
+            fi
+          '
